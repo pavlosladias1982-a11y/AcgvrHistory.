@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VR Πινακοθήκη Pierce / ACG</title>
+<script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
+<style>
+body { margin:0; font-family: Arial, sans-serif; background:#0d1328; }
+.hud { position:fixed; top:0; left:0; right:0; z-index:10; color:#fff; pointer-events:none; }
+.titlebar { background:rgba(18,22,34,0.84); text-align:center; padding:8px 12px; font-size:24px; font-weight:700; }
+.help { position:fixed; top:0; left:0; background:rgba(18,22,34,0.84); color:#fff; padding:12px 14px; border-radius:0 0 18px 0; max-width:820px; line-height:1.35; font-size:18px; }
+.help b { color:#8ec5ff; }
+</style>
+</head>
+<body>
+<div class="hud">
+  <div class="help"><b>VR Πινακοθήκη Pierce / ACG</b><br>Πάτησε <b>ENTER VR</b> για χρήση με VR μάσκα/Cardboard.<br>Κοίτα μία εικόνα ή ένα <b>3D μοντέλο</b> για <b>5 δευτερόλεπτα</b> για να μεταφερθείς ευθεία μπροστά του.<br>Κοίτα έναν <b>κόκκινο κύκλο</b> στο δάπεδο για <b>2 δευτερόλεπτα</b> για teleport.</div>
+  <div class="titlebar">VR Πινακοθήκη Pierce / ACG</div>
+</div>
+<a-scene background="color: #0c1026">
+  <a-assets>
+    <img id="img_FLOOR_jpg" src="assets/FLOOR.jpg">
+    <img id="img_wall2_jpg" src="assets/wall2.jpg">
+    <img id="img_roof_jpg" src="assets/roof.jpg">
+    <img id="img_banner_title_png" src="assets/banner_title.png">
+    <img id="img_banner_anniversary_png" src="assets/banner_anniversary.png">
+    <img id="img_pierce_logo_png" src="assets/pierce_logo.png">
+    <img id="img_1875_png" src="assets/1875.png">
+    <img id="img_1879_png" src="assets/1879.png">
+    <img id="img_1885_png" src="assets/1885.png">
+    <img id="img_1898_png" src="assets/1898.png">
+    <img id="img_1910_png" src="assets/1910.png">
+    <img id="img_1922_png" src="assets/1922.png">
+    <img id="img_1923_png" src="assets/1923.png">
+    <img id="img_1932_png" src="assets/1932.png">
+    <img id="img_1936_png" src="assets/1936.png">
+    <img id="img_1965_png" src="assets/1965.png">
+    <img id="img_1973_png" src="assets/1973.png">
+    <img id="img_2012_png" src="assets/2012.png">
+    <img id="img_2022_png" src="assets/2022.png">
+    <img id="img_2024_png" src="assets/2024.png">
+    <img id="img_greek_american_jpg" src="assets/greek_american.jpg">
+    <img id="img_41_png" src="assets/41.png">
+    <img id="img_amerikaniko_kollegio_elladas_pierce_dimotiko_2__jpg" src="assets/amerikaniko-kollegio-elladas-pierce-dimotiko_2_.jpg">
+    <img id="img_LIFE_AT_PIERCE_2022_PINELOPI_GERASIMOU_HIGH_58_0__jpg" src="assets/LIFE_AT_PIERCE_2022_PINELOPI_GERASIMOU_HIGH-58_0_.jpg">
+    <img id="img_Aghia_Paraskevi_graduation_png" src="assets/Aghia_Paraskevi_graduation.png">
+    <img id="img_Gallery_Photo_1_min_jpg" src="assets/Gallery_Photo_1-min.jpg">
+    <img id="img_Gallery_Photo_10_min_jpg" src="assets/Gallery_Photo_10-min.jpg">
+    <img id="img_Gallery_Photo_12_min_jpg" src="assets/Gallery_Photo_12-min.jpg">
+    <img id="img_Gallery_Photo_13_min_jpg" src="assets/Gallery_Photo_13-min.jpg">
+    <img id="img_Gallery_Photo_14_min_jpg" src="assets/Gallery_Photo_14-min.jpg">
+    <img id="img_Gallery_Photo_15_min_jpg" src="assets/Gallery_Photo_15-min.jpg">
+    <img id="img_Gallery_Photo_16_min_jpg" src="assets/Gallery_Photo_16-min.jpg">
+    <img id="img_Gallery_Photo_17_min_jpg" src="assets/Gallery_Photo_17-min.jpg">
+    <img id="img_Gallery_Photo_18_min_jpg" src="assets/Gallery_Photo_18-min.jpg">
+    <img id="img_Gallery_Photo_19_min_jpg" src="assets/Gallery_Photo_19-min.jpg">
+    <img id="img_Gallery_Photo_1a_min_jpg" src="assets/Gallery_Photo_1a-min.jpg">
+    <img id="img_Gallery_Photo_1b_min_jpg" src="assets/Gallery_Photo_1b-min.jpg">
+    <img id="img_Gallery_Photo_1c_min_jpg" src="assets/Gallery_Photo_1c-min.jpg">
+    <img id="img_Gallery_Photo_2_min_jpg" src="assets/Gallery_Photo_2-min.jpg">
+    <img id="img_Gallery_Photo_20_min_jpg" src="assets/Gallery_Photo_20-min.jpg">
+    <img id="img_Gallery_Photo_21_min_jpg" src="assets/Gallery_Photo_21-min.jpg">
+    <img id="img_Gallery_Photo_22_min_jpg" src="assets/Gallery_Photo_22-min.jpg">
+    <img id="img_Gallery_Photo_23_min_jpg" src="assets/Gallery_Photo_23-min.jpg">
+    <img id="img_Gallery_Photo_25_min_jpg" src="assets/Gallery_Photo_25-min.jpg">
+    <img id="img_Gallery_Photo_27_min_jpg" src="assets/Gallery_Photo_27-min.jpg">
+    <img id="img_Gallery_Photo_28_min_jpg" src="assets/Gallery_Photo_28-min.jpg">
+    <img id="img_Gallery_Photo_31_min_jpg" src="assets/Gallery_Photo_31-min.jpg">
+    <img id="img_Gallery_Photo_33_min_jpg" src="assets/Gallery_Photo_33-min.jpg">
+    <img id="img_Gallery_Photo_34_min_jpg" src="assets/Gallery_Photo_34-min.jpg">
+    <img id="img_Gallery_Photo_35_min_jpg" src="assets/Gallery_Photo_35-min.jpg">
+    <img id="img_Gallery_Photo_36_min_jpg" src="assets/Gallery_Photo_36-min.jpg">
+    <img id="img_Gallery_Photo_4_min_jpg" src="assets/Gallery_Photo_4-min.jpg">
+    <img id="img_Gallery_Photo_40_min_jpg" src="assets/Gallery_Photo_40-min.jpg">
+    <img id="img_Gallery_Photo_5_min_jpg" src="assets/Gallery_Photo_5-min.jpg">
+    <img id="img_Gallery_Photo_7_min_jpg" src="assets/Gallery_Photo_7-min.jpg">
+    <img id="img_Gallery_Photo_9_min_jpg" src="assets/Gallery_Photo_9-min.jpg">
+    <img id="img_Gallery_Piano_png" src="assets/Gallery_Piano.png">
+    <img id="img_Gallery_Telescope_png" src="assets/Gallery_Telescope.png">
+    <img id="img_gym_exercises_Pierce_60s_min_jpg" src="assets/gym_exercises_Pierce_60s-min.jpg">
+    <img id="img_20_png" src="assets/20.png">
+    <img id="img_21_png" src="assets/21.png">
+    <img id="img_22_png" src="assets/22.png">
+    <img id="img_23_png" src="assets/23.png">
+    <img id="img_24_png" src="assets/24.png">
+    <img id="img_25_png" src="assets/25.png">
+    <img id="img_26_png" src="assets/26.png">
+    <img id="img_27_png" src="assets/27.png">
+    <img id="img_28_png" src="assets/28.png">
+    <img id="img_29_png" src="assets/29.png">
+    <img id="img_30_png" src="assets/30.png">
+    <img id="img_31_png" src="assets/31.png">
+    <img id="img_32_png" src="assets/32.png">
+    <img id="img_33_png" src="assets/33.png">
+    <img id="img_35_png" src="assets/35.png">
+    <img id="img_36_png" src="assets/36.png">
+    <a-asset-item id="asset_desk1_glb" src="assets/desk1.glb"></a-asset-item>
+    <a-asset-item id="asset_desk2_glb" src="assets/desk2.glb"></a-asset-item>
+    <a-asset-item id="asset_board_glb" src="assets/board.glb"></a-asset-item>
+    <a-asset-item id="asset_bookcase_glb" src="assets/bookcase.glb"></a-asset-item>
+    <a-asset-item id="asset_teach1_glb" src="assets/teach1.glb"></a-asset-item>
+  </a-assets>
+
+  <a-entity id="rig" position="0 1.6 -40">
+    <a-camera wasd-controls="acceleration:45" look-controls>
+      <a-cursor fuse="false" raycaster="objects: .teleportable" material="color: #ff2a2a; shader: flat"></a-cursor>
+    </a-camera>
+  </a-entity>
+
+  <a-entity light="type: ambient; intensity: 1.0"></a-entity>
+  <a-entity light="type: directional; intensity: 0.85" position="0 28 12"></a-entity>
+  <a-entity light="type: point; intensity: 0.25" position="0 18 0"></a-entity>
+  <a-entity light="type: point; intensity: 0.18" position="-28 14 24"></a-entity>
+  <a-entity light="type: point; intensity: 0.18" position="28 14 -24"></a-entity>
+
+  <a-plane rotation="-90 0 0" width="160" height="260" material="src: #img_FLOOR_jpg; repeat: 22 34"></a-plane>
+  <a-box position="0 10 -130" width="160" height="20" depth="1" material="src: #img_wall2_jpg; repeat: 14 4"></a-box>
+  <a-box position="0 10 130" width="160" height="20" depth="1" material="src: #img_wall2_jpg; repeat: 14 4"></a-box>
+  <a-box position="-80 10 0" width="1" height="20" depth="260" material="src: #img_wall2_jpg; repeat: 22 4"></a-box>
+  <a-box position="80 10 0" width="1" height="20" depth="260" material="src: #img_wall2_jpg; repeat: 22 4"></a-box>
+  <a-plane position="0 19.95 0" rotation="90 0 0" width="160" height="260" material="src: #img_roof_jpg; repeat: 20 32"></a-plane>
+
+  <a-entity id="galleryRoot"></a-entity>
+</a-scene>
+<script>
+const rig = document.getElementById('rig');
+const root = document.getElementById('galleryRoot');
+const META = {"FLOOR.jpg": {"id": "img_FLOOR_jpg", "w": 700, "h": 1000}, "wall2.jpg": {"id": "img_wall2_jpg", "w": 2048, "h": 2048}, "roof.jpg": {"id": "img_roof_jpg", "w": 600, "h": 857}, "banner_title.png": {"id": "img_banner_title_png", "w": 1602, "h": 167}, "banner_anniversary.png": {"id": "img_banner_anniversary_png", "w": 641, "h": 255}, "pierce_logo.png": {"id": "img_pierce_logo_png", "w": 163, "h": 310}, "1875.png": {"id": "img_1875_png", "w": 400, "h": 732}, "1879.png": {"id": "img_1879_png", "w": 382, "h": 678}, "1885.png": {"id": "img_1885_png", "w": 382, "h": 660}, "1898.png": {"id": "img_1898_png", "w": 392, "h": 708}, "1910.png": {"id": "img_1910_png", "w": 411, "h": 727}, "1922.png": {"id": "img_1922_png", "w": 410, "h": 801}, "1923.png": {"id": "img_1923_png", "w": 386, "h": 726}, "1932.png": {"id": "img_1932_png", "w": 390, "h": 705}, "1936.png": {"id": "img_1936_png", "w": 382, "h": 782}, "1965.png": {"id": "img_1965_png", "w": 401, "h": 810}, "1973.png": {"id": "img_1973_png", "w": 381, "h": 683}, "2012.png": {"id": "img_2012_png", "w": 372, "h": 662}, "2022.png": {"id": "img_2022_png", "w": 413, "h": 687}, "2024.png": {"id": "img_2024_png", "w": 417, "h": 657}, "greek_american.jpg": {"id": "img_greek_american_jpg", "w": 612, "h": 342}, "41.png": {"id": "img_41_png", "w": 1227, "h": 287}, "amerikaniko-kollegio-elladas-pierce-dimotiko_2_.jpg": {"id": "img_amerikaniko_kollegio_elladas_pierce_dimotiko_2__jpg", "w": 768, "h": 480}, "LIFE_AT_PIERCE_2022_PINELOPI_GERASIMOU_HIGH-58_0_.jpg": {"id": "img_LIFE_AT_PIERCE_2022_PINELOPI_GERASIMOU_HIGH_58_0__jpg", "w": 1600, "h": 1066}, "Aghia_Paraskevi_graduation.png": {"id": "img_Aghia_Paraskevi_graduation_png", "w": 400, "h": 473}, "Gallery_Photo_1-min.jpg": {"id": "img_Gallery_Photo_1_min_jpg", "w": 2048, "h": 1313}, "Gallery_Photo_10-min.jpg": {"id": "img_Gallery_Photo_10_min_jpg", "w": 2048, "h": 1605}, "Gallery_Photo_12-min.jpg": {"id": "img_Gallery_Photo_12_min_jpg", "w": 2048, "h": 1460}, "Gallery_Photo_13-min.jpg": {"id": "img_Gallery_Photo_13_min_jpg", "w": 2048, "h": 1564}, "Gallery_Photo_14-min.jpg": {"id": "img_Gallery_Photo_14_min_jpg", "w": 2048, "h": 1554}, "Gallery_Photo_15-min.jpg": {"id": "img_Gallery_Photo_15_min_jpg", "w": 2048, "h": 1530}, "Gallery_Photo_16-min.jpg": {"id": "img_Gallery_Photo_16_min_jpg", "w": 2048, "h": 1380}, "Gallery_Photo_17-min.jpg": {"id": "img_Gallery_Photo_17_min_jpg", "w": 2048, "h": 1296}, "Gallery_Photo_18-min.jpg": {"id": "img_Gallery_Photo_18_min_jpg", "w": 2048, "h": 1600}, "Gallery_Photo_19-min.jpg": {"id": "img_Gallery_Photo_19_min_jpg", "w": 2048, "h": 1396}, "Gallery_Photo_1a-min.jpg": {"id": "img_Gallery_Photo_1a_min_jpg", "w": 2048, "h": 1485}, "Gallery_Photo_1b-min.jpg": {"id": "img_Gallery_Photo_1b_min_jpg", "w": 2048, "h": 1810}, "Gallery_Photo_1c-min.jpg": {"id": "img_Gallery_Photo_1c_min_jpg", "w": 2048, "h": 1570}, "Gallery_Photo_2-min.jpg": {"id": "img_Gallery_Photo_2_min_jpg", "w": 2048, "h": 1239}, "Gallery_Photo_20-min.jpg": {"id": "img_Gallery_Photo_20_min_jpg", "w": 2048, "h": 1752}, "Gallery_Photo_21-min.jpg": {"id": "img_Gallery_Photo_21_min_jpg", "w": 2048, "h": 1589}, "Gallery_Photo_22-min.jpg": {"id": "img_Gallery_Photo_22_min_jpg", "w": 2048, "h": 1384}, "Gallery_Photo_23-min.jpg": {"id": "img_Gallery_Photo_23_min_jpg", "w": 2048, "h": 1339}, "Gallery_Photo_25-min.jpg": {"id": "img_Gallery_Photo_25_min_jpg", "w": 2048, "h": 1298}, "Gallery_Photo_27-min.jpg": {"id": "img_Gallery_Photo_27_min_jpg", "w": 757, "h": 437}, "Gallery_Photo_28-min.jpg": {"id": "img_Gallery_Photo_28_min_jpg", "w": 2048, "h": 1644}, "Gallery_Photo_31-min.jpg": {"id": "img_Gallery_Photo_31_min_jpg", "w": 2047, "h": 1571}, "Gallery_Photo_33-min.jpg": {"id": "img_Gallery_Photo_33_min_jpg", "w": 1590, "h": 1036}, "Gallery_Photo_34-min.jpg": {"id": "img_Gallery_Photo_34_min_jpg", "w": 1401, "h": 2047}, "Gallery_Photo_35-min.jpg": {"id": "img_Gallery_Photo_35_min_jpg", "w": 2048, "h": 2008}, "Gallery_Photo_36-min.jpg": {"id": "img_Gallery_Photo_36_min_jpg", "w": 2048, "h": 1212}, "Gallery_Photo_4-min.jpg": {"id": "img_Gallery_Photo_4_min_jpg", "w": 2048, "h": 1191}, "Gallery_Photo_40-min.jpg": {"id": "img_Gallery_Photo_40_min_jpg", "w": 2048, "h": 1485}, "Gallery_Photo_5-min.jpg": {"id": "img_Gallery_Photo_5_min_jpg", "w": 2048, "h": 1220}, "Gallery_Photo_7-min.jpg": {"id": "img_Gallery_Photo_7_min_jpg", "w": 2048, "h": 1407}, "Gallery_Photo_9-min.jpg": {"id": "img_Gallery_Photo_9_min_jpg", "w": 2048, "h": 1563}, "Gallery_Piano.png": {"id": "img_Gallery_Piano_png", "w": 518, "h": 642}, "Gallery_Telescope.png": {"id": "img_Gallery_Telescope_png", "w": 518, "h": 642}, "gym_exercises_Pierce_60s-min.jpg": {"id": "img_gym_exercises_Pierce_60s_min_jpg", "w": 2048, "h": 1641}, "20.png": {"id": "img_20_png", "w": 382, "h": 545}, "21.png": {"id": "img_21_png", "w": 337, "h": 437}, "22.png": {"id": "img_22_png", "w": 367, "h": 460}, "23.png": {"id": "img_23_png", "w": 345, "h": 505}, "24.png": {"id": "img_24_png", "w": 366, "h": 547}, "25.png": {"id": "img_25_png", "w": 367, "h": 531}, "26.png": {"id": "img_26_png", "w": 350, "h": 487}, "27.png": {"id": "img_27_png", "w": 348, "h": 501}, "28.png": {"id": "img_28_png", "w": 378, "h": 522}, "29.png": {"id": "img_29_png", "w": 367, "h": 522}, "30.png": {"id": "img_30_png", "w": 326, "h": 443}, "31.png": {"id": "img_31_png", "w": 348, "h": 527}, "32.png": {"id": "img_32_png", "w": 353, "h": 572}, "33.png": {"id": "img_33_png", "w": 347, "h": 425}, "35.png": {"id": "img_35_png", "w": 363, "h": 667}, "36.png": {"id": "img_36_png", "w": 1327, "h": 591}};
+
+const HALL_W = 160;
+const HALL_D = 260;
+const WALL_X = HALL_W / 2 - 0.65;
+const WALL_Z = HALL_D / 2 - 0.65;
+const timeline = ["1875.png","1879.png","1885.png","1898.png","1910.png","1922.png","1923.png","1932.png","1936.png","1965.png","1973.png","2012.png","2022.png","2024.png"];
+const frontExtras = ["greek_american.jpg","36.png","pierce_logo.png","LIFE_AT_PIERCE_2022_PINELOPI_GERASIMOU_HIGH-58_0_.jpg","Aghia_Paraskevi_graduation.png"];
+const leftWall = ["Gallery_Photo_1-min.jpg","Gallery_Photo_10-min.jpg","Gallery_Photo_12-min.jpg","Gallery_Photo_13-min.jpg","Gallery_Photo_14-min.jpg","Gallery_Photo_15-min.jpg","Gallery_Photo_16-min.jpg","Gallery_Photo_17-min.jpg","Gallery_Photo_18-min.jpg","Gallery_Photo_19-min.jpg","Gallery_Photo_1a-min.jpg","Gallery_Photo_1b-min.jpg","Gallery_Photo_1c-min.jpg","Gallery_Photo_2-min.jpg","Gallery_Photo_20-min.jpg","Gallery_Photo_21-min.jpg","Gallery_Photo_22-min.jpg","Gallery_Photo_23-min.jpg","Gallery_Photo_25-min.jpg","Gallery_Photo_27-min.jpg","Gallery_Photo_28-min.jpg","Gallery_Photo_31-min.jpg"];
+const bioWall = ["20.png","21.png","22.png","23.png","24.png","25.png","26.png","27.png","28.png","29.png","30.png","31.png","32.png","33.png","35.png","36.png","41.png"];
+const recentWall = ["Gallery_Photo_33-min.jpg","Gallery_Photo_34-min.jpg","Gallery_Photo_35-min.jpg","Gallery_Photo_36-min.jpg","Gallery_Photo_4-min.jpg","Gallery_Photo_40-min.jpg","Gallery_Photo_5-min.jpg","Gallery_Photo_7-min.jpg","Gallery_Photo_9-min.jpg","Gallery_Piano.png","Gallery_Telescope.png","gym_exercises_Pierce_60s-min.jpg","amerikaniko-kollegio-elladas-pierce-dimotiko_2_.jpg"];
+
+function setAttrs(el, attrs){ for (const [k,v] of Object.entries(attrs)) el.setAttribute(k, v); return el; }
+function sizeFor(name, maxW, maxH) { const m=META[name]; const r=m.h/m.w; let w=maxW,h=w*r; if(h>maxH){h=maxH; w=h/r;} return [w,h]; }
+function makeFrame(srcId, w, h, target, position, rotation='0 0 0', delay=5000) {
+  const wrap=document.createElement('a-entity'); wrap.classList.add('teleportable'); wrap.dataset.target=target; wrap.dataset.delay=String(delay); setAttrs(wrap,{position,rotation});
+  const back2=document.createElement('a-plane'); setAttrs(back2,{width:(w+0.45).toFixed(2),height:(h+0.45).toFixed(2),position:'0 0 -0.04',color:'#654228'});
+  const back1=document.createElement('a-plane'); setAttrs(back1,{width:(w+0.20).toFixed(2),height:(h+0.20).toFixed(2),position:'0 0 -0.02',color:'#f4f0ea'});
+  const art=document.createElement('a-plane'); setAttrs(art,{src:'#'+srcId,width:w.toFixed(2),height:h.toFixed(2),material:'shader: flat; side: double'});
+  wrap.appendChild(back2); wrap.appendChild(back1); wrap.appendChild(art); root.appendChild(wrap); return wrap;
+}
+function makeSpot(position,target,radius=0.34,color='#cf1111',delay=1800) { const el=document.createElement('a-circle'); el.classList.add('teleportable'); el.dataset.target=target; el.dataset.delay=String(delay); setAttrs(el,{position,rotation:'-90 0 0',radius:radius.toFixed(2),material:`color: ${color}; shader: flat; opacity: 0.96`}); root.appendChild(el); return el; }
+function makeModel(assetId, position, rotation, scale, target, box='2.4 2.4 2.4') {
+  const wrap=document.createElement('a-entity'); wrap.classList.add('teleportable'); wrap.dataset.target=target; wrap.dataset.delay='5000'; setAttrs(wrap,{position,rotation});
+  const m=document.createElement('a-entity'); setAttrs(m,{'gltf-model':'#'+assetId, scale});
+  const hit=document.createElement('a-box'); setAttrs(hit,{position:'0 1.2 0', width:box.split(' ')[0], height:box.split(' ')[1], depth:box.split(' ')[2], opacity:'0.001', visible:'true'});
+  wrap.appendChild(m); wrap.appendChild(hit); root.appendChild(wrap); return wrap;
+}
+function zSpread(count, start, end){ if(count===1) return [(start+end)/2]; const step=(end-start)/(count-1); return Array.from({length:count}, (_,i)=>+(start+i*step).toFixed(2)); }
+
+function placeBackTimeline() {
+  const xs = zSpread(timeline.length, -70, 70);
+  timeline.forEach((name,i)=>{ const [w,h]=sizeFor(name,5.4,9.3); const x=xs[i]; makeFrame(META[name].id,w,h,`${x} 1.6 96`,`${x} 10.0 ${WALL_Z}`,'0 180 0',5000); [96,82,68].forEach((z,idx)=>makeSpot(`${x} 0.05 ${z}`,`${x} 1.6 ${z}`,0.42-idx*0.03)); });
+}
+
+function placeFrontWall() {
+  let [w1,h1]=sizeFor('banner_title.png',72,4.8); makeFrame(META['banner_title.png'].id,w1,h1,`0 1.6 -103`,`0 17.0 ${-WALL_Z}`,'0 0 0',5000);
+  let [w2,h2]=sizeFor('banner_anniversary.png',18,7.2); makeFrame(META['banner_anniversary.png'].id,w2,h2,`0 1.6 -94`,`0 10.3 ${-WALL_Z}`,'0 0 0',5000);
+  const layout=[
+    ['greek_american.jpg',-42,7.0,12,6.2,-95],
+    ['36.png',-22,7.1,12,5.4,-95],
+    ['pierce_logo.png',0,5.0,5.2,7.5,-90],
+    ['LIFE_AT_PIERCE_2022_PINELOPI_GERASIMOU_HIGH-58_0_.jpg',22,7.2,12,6.6,-95],
+    ['Aghia_Paraskevi_graduation.png',42,7.0,7.0,7.8,-95]
+  ];
+  layout.forEach(([name,x,y,mw,mh,tz])=>{ const [w,h]=sizeFor(name,mw,mh); makeFrame(META[name].id,w,h,`${x} 1.6 ${tz}`,`${x} ${y} ${-WALL_Z}`,'0 0 0',5000); [tz, tz+10, tz+20].forEach((z,idx)=>makeSpot(`${x} 0.05 ${z}`,`${x} 1.6 ${z}`,0.42-idx*0.03)); });
+}
+
+function placeTwoRowWall(names, side, zStart, zEnd, upperY, lowerY, maxW, maxH, targetXs) {
+  const xWall=side==='left'?-WALL_X:WALL_X; const facing=side==='left'?'0 90 0':'0 -90 0';
+  const cols=Math.ceil(names.length/2); const zVals=zSpread(cols,zStart,zEnd);
+  names.forEach((name,idx)=>{
+    const row=idx<cols?0:1; const col=row===0?idx:idx-cols; const z=zVals[col]; const y=row===0?upperY:lowerY;
+    const [w,h]=sizeFor(name,maxW,maxH); const targetX=targetXs[row===0?0:1];
+    makeFrame(META[name].id,w,h,`${targetX} 1.6 ${z}`,`${xWall} ${y} ${z}`,facing,5000);
+    targetXs.forEach((tx,sidx)=>makeSpot(`${tx} 0.05 ${z}`,`${tx} 1.6 ${z}`,0.40-sidx*0.03));
+  });
+}
+
+function placeRightWallSplit() {
+  placeTwoRowWall(bioWall,'right',-108,108,14.5,7.2,4.1,5.7,[58,40]);
+  // far back / front section for extra recent images, also max 2 per column
+  const names=recentWall;
+  const cols=Math.ceil(names.length/2); const zVals=zSpread(cols,-96,96);
+  names.forEach((name,idx)=>{
+    const row=idx<cols?0:1; const col=row===0?idx:idx-cols; const z=zVals[col]; const y=row===0?2.0:-4.0;
+    const [w,h]=sizeFor(name,5.0,3.2);
+    makeFrame(META[name].id,w,h,`${48} 1.6 ${z}`,`${WALL_X} ${y+9.0} ${z}`,'0 -90 0',5000);
+    [48,32].forEach((x,sidx)=>makeSpot(`${x} 0.05 ${z}`,`${x} 1.6 ${z}`,0.38-sidx*0.03));
+  });
+}
+
+function placeCenterClassroom() {
+  // board and teacher, no bookcase
+  makeModel('asset_board_glb','0 0 -18','0 180 0','0.01 0.01 0.01','0 1.6 -28','8 3 0.8');
+  makeModel('asset_teach1_glb','9 0 -12','0 205 0','1.55 1.55 1.55','15 1.6 -18','3 5 3');
+  // front hotspots for model viewing
+  makeSpot('0 0.05 -28','0 1.6 -28',0.45,'#ff1a1a',1800);
+  makeSpot('15 0.05 -18','15 1.6 -18',0.42,'#ff1a1a',1800);
+  // desks - 3 in each row, facing center-ish classroom axis
+  const z1=[-2,10,22];
+  z1.forEach(z=>{ makeModel('asset_desk1_glb',`-8 0 ${z}`,'0 20 0','0.014 0.014 0.014',`-2 1.6 ${z}`,'3 3 3'); makeSpot(`-2 0.05 ${z}`,`-2 1.6 ${z}`,0.40,'#ff1a1a',1800); });
+  const z2=[-2,10,22];
+  z2.forEach(z=>{ makeModel('asset_desk2_glb',`8 0 ${z}`,'0 160 0','1.8 1.8 1.8',`2 1.6 ${z}`,'3 3 3'); makeSpot(`2 0.05 ${z}`,`2 1.6 ${z}`,0.40,'#ff1a1a',1800); });
+}
+
+function placeAisles() {
+  // denser red hotspots across room excluding model zone interior
+  for(let x=-66;x<=66;x+=12){
+    for(let z=-116;z<=116;z+=10){
+      if(x>-18 && x<18 && z>-24 && z<28) continue;
+      makeSpot(`${x} 0.05 ${z}`,`${x} 1.6 ${z}`,0.28,'#d50000',1600);
+    }
+  }
+  // two long main corridors through hall
+  [-14,14].forEach(x=>{ for(let z=-120; z<=120; z+=6) makeSpot(`${x} 0.05 ${z}`,`${x} 1.6 ${z}`,0.30,'#ff0000',1400); });
+  // center transverse corridor
+  for(let x=-66; x<=66; x+=6) makeSpot(`${x} 0.05 34`,`${x} 1.6 34`,0.28,'#ff2424',1400);
+}
+
+function installTeleport() {
+  let timer=null;
+  const clear=()=>{ if(timer){ clearTimeout(timer); timer=null; } };
+  document.querySelectorAll('.teleportable').forEach(el=>{
+    el.addEventListener('mouseenter',()=>{ clear(); const delay=parseInt(el.dataset.delay||'2000',10); timer=setTimeout(()=>rig.setAttribute('position',el.dataset.target),delay); });
+    el.addEventListener('mouseleave',clear);
+    el.addEventListener('click',()=>rig.setAttribute('position',el.dataset.target));
+  });
+}
+
+placeBackTimeline();
+placeFrontWall();
+placeTwoRowWall(leftWall,'left',-108,108,14.8,7.4,5.2,3.7,[-58,-40]);
+placeRightWallSplit();
+placeCenterClassroom();
+placeAisles();
+installTeleport();
+</script>
+</body>
+</html>
